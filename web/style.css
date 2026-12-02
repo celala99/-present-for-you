@@ -74,15 +74,21 @@ body{background:radial-gradient(ellipse at 12% 18%,#f5d38b44,transparent 45%),ra
 .consent-guide{background:#edf2e6;border:1px solid #d1dec7;border-radius:13px;padding:4px 14px;margin:10px 0 12px;line-height:1.8}
 .consent-guide p{margin:10px 0}
 .consent-use{font-size:.94rem;line-height:1.75;color:var(--muted);margin:5px 0 12px}
-/* Keep the live camera unobstructed. Controls open only when requested. */
-.student #camera{display:block;padding:0;background:#10291d}
-#camera .viewport{position:absolute;inset:0;z-index:0;height:100%;width:100%;border-radius:0;margin:0}
-#camera .camera-heading{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;z-index:4;display:flex;align-items:center;justify-content:flex-end;gap:7px;background:transparent;padding:0}
-#camera .camera-tool{flex:none;border:1px solid #fff5;background:#12352bd9;color:#fffaf0;border-radius:12px;min-width:44px;min-height:44px;padding:9px;backdrop-filter:blur(10px)}
-#camera-settings{position:absolute;left:12px;right:12px;bottom:calc(max(22px,env(safe-area-inset-bottom)) + 95px);z-index:5;max-height:50dvh;overflow:auto;padding:10px;background:#fffaf0f5;border:1px solid #e7c783;border-radius:18px;box-shadow:0 10px 40px #0003}
-#camera-settings .controls{position:static;margin-top:8px;padding:0;background:transparent}
-#camera #shot{position:absolute;z-index:4;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:grid;place-items:center;width:78px;height:78px;min-height:78px;padding:5px;margin:0;border:3px solid #fff;border-radius:50%;background:#fff2;box-shadow:0 2px 15px #0004}
-#camera #shot .shutter-center{display:block;width:60px;height:60px;border-radius:50%;background:#fffaf0;box-shadow:inset 0 0 0 1px #fff8}
+/* A framed camera with controls outside the image. */
+.student #camera{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));background:radial-gradient(circle at 50% 35%,#285b46,#143b30 75%)}
+#camera .camera-heading{display:flex;align-items:center;gap:8px;width:100%;max-width:440px;flex:none}
+#camera .camera-title{margin-right:auto;color:#efd796;font:italic 600 1.2rem Georgia,serif}
+#camera .camera-tool{flex:none;border:1px solid #e8c78077;background:#fffaf014;color:#fffaf0;border-radius:12px;min-width:44px;min-height:44px;padding:9px}
+#camera .viewport{position:relative;inset:auto;z-index:0;flex:none;height:auto;width:min(100%,400px,42dvh);aspect-ratio:3/4;border:2px solid #e8c780;border-radius:20px;margin:0;box-shadow:0 12px 36px #0004}
+.live-watermark{position:absolute;inset:-25%;z-index:1;display:flex;flex-direction:column;justify-content:space-evenly;transform:rotate(-25deg);pointer-events:none;user-select:none;-webkit-user-select:none}
+.live-watermark span{display:block;white-space:nowrap;text-align:center;color:#fff8e6b8;text-shadow:0 1px 3px #143b30;font:italic bold clamp(18px,5vw,24px) Georgia,serif;letter-spacing:1px;border-bottom:1px dashed #efce8877;padding-bottom:8px}
+#camera .camera-caption{flex:none;margin:0;text-align:center;font-size:.9rem;line-height:1.6;color:#fff5dc}
+#camera .camera-caption small{font-size:.8rem;color:#d8dfcf}
+#camera-settings{flex:none;width:100%;max-width:400px;padding:10px;background:#fffaf0;border:1px solid #e7c783;border-radius:16px}
+#camera-settings .controls{margin:0;padding:0}
+#camera #shot{position:static;transform:none;flex:none;display:grid;place-items:center;width:72px;height:72px;min-height:72px;padding:5px;margin:0;border:3px solid #efce88;border-radius:50%;background:#fff2;box-shadow:0 2px 15px #0004}
+#camera #shot .shutter-center{display:block;width:54px;height:54px;border-radius:50%;background:#fffaf0}
 #camera #shot:enabled:hover{background:#fff5}
 #camera #shot:disabled{opacity:.5}
 #count{pointer-events:none;z-index:2}
+@media(max-height:580px){.student #camera{justify-content:flex-start;gap:10px}#camera .viewport{width:min(100%,260px,38dvh)}#camera .camera-caption{font-size:.8rem}}

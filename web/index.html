@@ -29,13 +29,14 @@
 <p class="hint">撮った写真は端末の写真フォルダに自動保存されません。</p>
 </section>
 <section id="camera" class="sheet hidden" aria-label="カメラ">
-<div class="camera-heading">
+<div class="camera-heading"><strong class="camera-title">Christmas Camera</strong>
 
 <button type="button" id="toggle-settings" class="camera-tool" aria-expanded="false" aria-controls="camera-settings">設定</button>
 <button type="button" id="close-camera" class="camera-tool" aria-label="カメラを閉じる">✕</button>
 
 </div>
-<div class="viewport"><video id="video" autoplay playsinline muted></video><span id="count" aria-live="assertive"></span></div>
+<div class="viewport"><video id="video" autoplay playsinline muted></video><div class="live-watermark" aria-hidden="true"><span>✦ Present for You ❄</span><span>✦ Present for You ❄</span><span>✦ Present for You ❄</span><span>✦ Present for You ❄</span><span>✦ Present for You ❄</span><span>✦ Present for You ❄</span><span>✦ Present for You ❄</span></div><span id="count" aria-live="assertive"></span></div>
+<p class="camera-caption">今日の一枚を、みんなへのプレゼントに。<br><small>透かしは送信する写真には付きません</small></p>
 <div id="camera-settings" hidden>
 <div class="controls"><label>タイマー <select id="timer"><option value="0">なし</option><option value="3">3秒</option><option value="5">5秒</option><option value="10">10秒</option></select></label><button id="switch" class="ghost">カメラ切替</button></div>
 </div>
