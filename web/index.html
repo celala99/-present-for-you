@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#143b30"><title>Present for You | クリスマスコンサート</title><link rel="stylesheet" href="/style.css"><script type="module" src="/camera.js?v=normal-camera"></script></head>
+<body><header class="top"><a class="brand" href="/"><span>✦</span> Present for You</a><span class="school">浜松学芸高校</span></header>
+<main class="student">
+<section class="hero" aria-labelledby="title"><div class="christmas-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="christmas-sparkles" aria-hidden="true"><span>❄</span><span>✦</span><span>❄</span><span>✦</span><span>❄</span><span>✦</span><span>❄</span><span>✦</span></div>
+<div class="hero-text"><p class="eyebrow">CHRISTMAS CONCERT</p><h1 id="title">Present<br><i>for</i> You<span>.</span></h1><p class="tag">今日の一枚を、<br>みんなへのプレゼントに。</p></div>
+<svg class="tree" viewBox="0 0 270 300" aria-hidden="true">
+<path d="M64 268Q134 240 232 266Q153 288 64 268" fill="#0d2c24" opacity=".7"/>
+<circle cx="134" cy="142" r="106" fill="#245244"/><circle cx="134" cy="142" r="106" fill="none" stroke="#e8c780" opacity=".45" stroke-dasharray="2 7"/>
+<g fill="#efd796"><path d="M31 83l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM224 69l2 7 7 2-7 2-2 7-2-7-7-2 7-2zM237 177l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM58 211l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><circle cx="64" cy="60" r="2"/><circle cx="248" cy="111" r="3"/><circle cx="32" cy="162" r="2"/><circle cx="203" cy="36" r="2"/><circle cx="45" cy="133" r="2"/></g>
+<path d="M124 216h25v48h-25z" fill="#8b6847"/>
+<path d="M136 55q26 47 51 67l-21-2q26 34 47 50l-31-1q20 36 50 56-39 9-96 9-58 0-96-9 28-19 51-56l-32 1q26-19 46-50l-20 2q27-24 51-67" fill="#529973"/>
+<path d="M136 55q26 47 51 67l-21-2q26 34 47 50l-31-1q20 36 50 56-39 9-96 9 10-42 0-179" fill="#3c805f"/>
+<g fill="none" stroke="#ffe4aa" stroke-width="2" stroke-linecap="round"><path d="M103 121q30 12 62-9M87 169q49 15 97-15M65 214q71 10 136-22" stroke-dasharray="2 5"/></g>
+<g fill="#e39689"><circle cx="130" cy="106" r="6"/><circle cx="171" cy="145" r="6"/><circle cx="108" cy="180" r="7"/><circle cx="174" cy="202" r="6"/></g>
+<g fill="#f1d58d"><circle cx="116" cy="141" r="5"/><circle cx="144" cy="171" r="6"/><circle cx="85" cy="205" r="5"/><circle cx="201" cy="211" r="5"/></g>
+<path d="M136 32l5.5 13 14 2-10 9 2 14-11.5-7-12 7 2-14-10-9 14-2z" fill="#f3d488"/>
+<g transform="translate(54 234)"><rect x="0" y="5" width="52" height="34" rx="3" fill="#a83c41"/><path d="M0 19h52v6H0zM22 5h8v34h-8z" fill="#f1d58d"/><path d="M26 5c-24-4-8-22 0 0 8-22 24-4 0 0" fill="none" stroke="#f1d58d" stroke-width="3"/></g>
+<g transform="translate(167 225)"><rect x="0" y="5" width="60" height="43" rx="3" fill="#e8c788"/><path d="M0 21h60v7H0zM25 5h9v43h-9z" fill="#a83c41"/><path d="M30 5c-26-4-10-23 0 0 10-23 26-4 0 0" fill="none" stroke="#a83c41" stroke-width="3"/></g>
+</svg>
+</section>
+<section id="entry" class="sheet">
+<div class="spot" id="spot">フォトスポット</div>
+<h2>クリスマスの一枚を撮ろう</h2>
+<p id="status" class="muted" role="status">受付状況を確認しています。</p>
+<button id="launch" class="primary wide" disabled><span class="camera-icon" aria-hidden="true"></span> カメラを開く</button>
+<p class="hint">撮った写真は端末の写真フォルダに自動保存されません。</p>
+</section>
+<section id="camera" class="sheet hidden" aria-label="カメラ">
+<div class="camera-heading">
+
+<button type="button" id="toggle-settings" class="camera-tool" aria-expanded="false" aria-controls="camera-settings">設定</button>
+<button type="button" id="close-camera" class="camera-tool" aria-label="カメラを閉じる">✕</button>
+
+</div>
+<div class="viewport"><video id="video" autoplay playsinline muted></video><span id="count" aria-live="assertive"></span></div>
+<div id="camera-settings" hidden>
+<div class="controls"><label>タイマー <select id="timer"><option value="0">なし</option><option value="3">3秒</option><option value="5">5秒</option><option value="10">10秒</option></select></label><button id="switch" class="ghost">カメラ切替</button></div>
+</div>
+<button id="shot" class="primary wide" aria-label="撮影する" title="撮影する" disabled><span class="shutter-center" aria-hidden="true"></span></button>
+</section>
+<section id="review" class="sheet hidden">
+<div class="section-head"><h2>写真を確認</h2><button id="retake" class="ghost">撮り直す</button></div>
+<div class="protected-preview">
+<img id="preview" class="preview" alt="撮影した写真">
+
+</div>
+<p class="hint">確認画面にはクリスマスの透かしを表示しています。送信する写真に透かしは付きません。</p>
+<form id="consent">
+<h3>写真の使いみち</h3>
+<div class="consent-guide">
+<p>みんなの写真を、生徒会のクリスマスコンサート企画と、その思い出を共有するために使います。</p>
+<p>掲載前に、運営担当者が写真の内容と掲載許可を確認します。写っている人をからかったり、本人が困るような加工・紹介をしたり、企画の目的から外れた利用をしたりすることはありません。</p>
+</div>
+<p class="hint">掲載先ごとに選べます。「同意しない」を選んだ掲載先には使用しません。</p>
+<p id="retention" class="muted"></p>
+<label class="group-check"><input type="checkbox" id="all-agree" required> 写真に写っている全員から、写真の送信と以下で選んだ掲載先への同意を得ました。</label>
+<div id="choices"></div>
+<button id="send" class="primary wide">写真を送る</button>
+</form>
+</section>
+<section id="success" class="sheet success hidden" tabindex="-1">
+<div class="gift" aria-hidden="true">🎁</div><p class="eyebrow">MERRY CHRISTMAS</p><h2>プレゼントが届きました！</h2><p>みんなへの一枚、ありがとう。</p><button id="again" class="ghost">もう一枚撮る</button>
+</section>
+<p id="error" class="error hidden" role="alert"></p>
+</main>
+<footer>浜松学芸高校 クリスマスコンサート<br><a class="button ghost" href="/admin">運営側にログイン</a></footer>
+</body></html>

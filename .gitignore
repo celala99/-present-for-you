@@ -1,0 +1,8 @@
+dist/
+node_modules/
+*.tar.gz
+.env
+.env.*
+!.env.example
+.openai/hosting.json
+.DS_Store
